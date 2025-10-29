@@ -1,0 +1,13 @@
+<div *ngIf="loading">Loading tickets...</div>
+
+<div *ngIf="!loading" class="ticket-container">
+  <div *ngFor="let ticket of tickets" class="ticket-card">
+    <h3>{{ ticket.movie }}</h3>
+    <p>Date: {{ ticket.date }}</p>
+    <p>Time: {{ ticket.time }}</p>
+    <p>Price: ₹{{ ticket.price }}</p>
+    <button (click)="bookTicket(ticket.id)">Book Now</button>
+  </div>
+</div>
+
+<p class="message" *ngIf="message">{{ message }}</p>
